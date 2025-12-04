@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheeky's Street Bar - Live Music & Great Cocktails in Braamfontein</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Righteous&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- BRAND COLORS --- */
+        :root {
+            --color-cheeky-yellow: #F9B800;
+            --color-cheeky-orange: #E89B00;
+            --color-cheeky-dark: #000000;
+        }
+        .bg-cheeky-yellow { background-color: var(--color-cheeky-yellow); }
+        .text-cheeky-yellow { color: var(--color-cheeky-yellow); }
+        .hover\:bg-cheeky-orange:hover { background-color: var(--color-cheeky-orange); }
+        .hover\:text-cheeky-orange:hover { color: var(--color-cheeky-orange); }
+        .bg-cheeky-dark { background-color: var(--color-cheeky-dark); }
+        .border-cheeky-dark { border-color: var(--color-cheeky-dark); }
+        
+        /* --- BRAND FONT STYLE --- */
+        .font-bold-brand {
+            font-family: 'Fredoka One', cursive; 
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+        
+        .font-brand-subtitle {
+            font-family: 'Righteous', cursive;
+            letter-spacing: 0.08em;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* --- LOGO ANIMATIONS --- */
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .logo-1 {
+            animation: dropAndStay 3s ease-out forwards;
+        }
+
+        .logo-2 {
+            opacity: 0;
+            animation: bounceIn 1s ease-out 3s forwards;
+        }
+
+        @keyframes dropAndStay {
+            0% {
+                transform: translateY(-500px) rotate(-180deg);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                transform: translateY(-15px);
+            }
+            80% {
+                transform: translateY(0);
+            }
+            90% {
+                transform: translateY(-5px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+            65% {
+                transform: scale(0.9);
+            }
+            80% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Hide logo 1 after animation completes */
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .logo-1 {
+            animation: dropAndStay 3s ease-out forwards, fadeOut 0.5s ease-out 2.8s forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+
+    <nav class="fixed top-0 w-full bg-cheeky-dark text-white z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-3xl font-bold font-bold-brand text-cheeky-yellow tracking-wide flex items-center">
+                    <!-- Cheeky's Logo SVG -->
+                     <img src="cat2.png" alt="Cheeky's Logo Full" class="logo-img logo-2">
+
+                    
+                    CHEEKY'S
+                </a>
+                
+                <div class="hidden md:flex space-x-8 font-semibold">
+                    <a href="#home" class="hover:text-cheeky-yellow transition">Home</a>
+                    <a href="#menu" class="hover:text-cheeky-yellow transition">Menu</a>
+                    <a href="#events" class="hover:text-cheeky-yellow transition">Live Music</a>
+                    <a href="#contact" class="hover:text-cheeky-yellow transition">Find Us</a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden text-white">
+                    <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <svg id="x-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="md:hidden hidden pb-4 space-y-2">
+                <a href="#home" class="block w-full text-left py-2 hover:text-cheeky-yellow" onclick="closeMenu()">Home</a>
+                <a href="#menu" class="block w-full text-left py-2 hover:text-cheeky-yellow" onclick="closeMenu()">Menu</a>
+                <a href="#events" class="block w-full text-left py-2 hover:text-cheeky-yellow" onclick="closeMenu()">Live Music</a>
+                <a href="#contact" class="block w-full text-left py-2 hover:text-cheeky-yellow" onclick="closeMenu()">Find Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-[85vh] flex items-center justify-center bg-cheeky-yellow mt-16">
+        <div class="relative z-10 text-center px-4">
+            <div class="flex justify-center mb-6">
+                <div class="logo-container">
+                    <!-- Replace these src URLs with your actual logo image paths -->
+                    <img src="cat.png" alt="Cheeky's Logo" class="logo-img logo-1">
+                    <img src="cat2.png" alt="Cheeky's Logo Full" class="logo-img logo-2">
+                </div>
+            </div>
+            <h1 class="text-7xl md:text-9xl font-extrabold mb-2 font-bold-brand text-white" style="text-shadow: 4px 4px 0px #000000;">
+                CHEEKY'S
+            </h1>
+            <p class="text-2xl md:text-4xl mb-8 font-brand-subtitle text-black">
+                STREET BAR
+            </p>
+            <p class="text-xl md:text-2xl mb-10 text-black font-semibold">
+                Cocktails • Music • Vibes
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a 
+                    href="https://wa.me/27686420757?text=Hey%20Cheeky's%2C%20I'd%20like%20to%20book%20a%20spot" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="bg-black hover:bg-gray-800 text-cheeky-yellow font-bold py-4 px-10 rounded-full transition text-lg shadow-xl"
+                >
+                    <i data-lucide="cocktail" class="inline-block w-5 h-5 mr-2"></i> Book a Spot
+                </a>
+                <a 
+                    href="#events"
+                    class="bg-white hover:bg-gray-100 text-black font-bold py-4 px-10 rounded-full transition text-lg shadow-xl border-4 border-black"
+                >
+                    <i data-lucide="music" class="inline-block w-5 h-5 mr-2"></i> See Live Music
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-6xl md:text-7xl font-bold font-bold-brand text-black mb-4">OUR MENU</h2>
+                <p class="text-xl text-gray-700">Great Cocktails, Cold Beers & Street Food Classics</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto p-10 text-center bg-cheeky-yellow rounded-2xl shadow-2xl border-4 border-black">
+                <p class="text-black text-xl mb-6 font-semibold">
+                    Check out our full selection of signature cocktails, local brews, and delicious snacks:
+                </p>
+                <a 
+                    href="https://qr.finedinemenu.com/cheeky-s-braam/menu/66435cd3272237b8b4718450" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-block bg-black hover:bg-gray-800 text-cheeky-yellow font-bold py-4 px-12 rounded-full text-xl transition shadow-lg font-brand-subtitle"
+                >
+                    <i data-lucide="qr-code" class="inline-block w-6 h-6 mr-2"></i> VIEW FULL MENU
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-6xl md:text-7xl font-bold font-bold-brand text-black mb-4">LIVE MUSIC</h2>
+                <p class="text-xl text-gray-700">The best vibes in Braamfontein, every week</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition border-4 border-cheeky-yellow">
+                    <h3 class="text-2xl font-bold text-black mb-3 font-brand-subtitle"><i data-lucide="microphone" class="inline-block w-6 h-6 mr-2 text-cheeky-yellow"></i> FRIDAY NIGHT VIBES</h3>
+                    <div class="text-cheeky-orange font-bold mb-2 text-lg">Every Friday</div>
+                    <div class="text-gray-600 mb-4 font-semibold">7:00 PM - Late</div>
+                    <p class="text-gray-700 mb-6">Local DJs and Live Acts bringing the freshest Afrobeats, Amapiano & Hip-Hop</p>
+                    <a 
+                        href="#contact"
+                        class="text-black font-bold hover:text-cheeky-orange transition inline-block"
+                    >
+                        See Schedule →
+                    </a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition border-4 border-cheeky-yellow">
+                    <h3 class="text-2xl font-bold text-black mb-3 font-brand-subtitle"><i data-lucide="sunset" class="inline-block w-6 h-6 mr-2 text-cheeky-yellow"></i> SUNDAY WIND-DOWN</h3>
+                    <div class="text-cheeky-orange font-bold mb-2 text-lg">Every Sunday</div>
+                    <div class="text-gray-600 mb-4 font-semibold">2:00 PM - 8:00 PM</div>
+                    <p class="text-gray-700 mb-6">Chilled acoustic sets and drink specials on the outdoor patio</p>
+                    <a 
+                        href="#contact"
+                        class="text-black font-bold hover:text-cheeky-orange transition inline-block"
+                    >
+                        See Schedule →
+                    </a>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition border-4 border-cheeky-yellow">
+                    <h3 class="text-2xl font-bold text-black mb-3 font-brand-subtitle"><i data-lucide="martini" class="inline-block w-6 h-6 mr-2 text-cheeky-yellow"></i> MID-WEEK MADNESS</h3>
+                    <div class="text-cheeky-orange font-bold mb-2 text-lg">Tuesdays & Wednesdays</div>
+                    <div class="text-gray-600 mb-4 font-semibold">All Day</div>
+                    <p class="text-gray-700 mb-6">R50 Signature Cocktails. Best spot to beat the mid-week slump</p>
+                    <a 
+                        href="https://wa.me/27686420757" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="text-black font-bold hover:text-cheeky-orange transition inline-block"
+                    >
+                        Contact for Details →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-5xl md:text-6xl font-bold font-bold-brand text-black mb-6">OUR STORY</h2>
+                    <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                        Nestled in the heart of Braamfontein, <strong>Cheeky's Street Bar</strong> is your spot for unfiltered good times, great music, and the best cocktails on the block. We're where the street buzz meets a vibrant party atmosphere.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                        Born from a love of loud music and cold drinks, we pride ourselves on being the perfect hangout—whether you're starting your weekend or winding down your week. 
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Come grab a spot, order something cheeky, and feel the vibe.
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-cheeky-yellow to-cheeky-orange h-96 rounded-2xl flex items-center justify-center border-4 border-black shadow-xl">
+                    <div class="text-center p-8">
+                        <p class="text-black text-4xl font-bold font-bold-brand mb-4">VIBES</p>
+                        <p class="text-black text-4xl font-bold font-bold-brand mb-4">MUSIC</p>
+                        <p class="text-black text-4xl font-bold font-bold-brand">COCKTAILS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-6xl md:text-7xl font-bold font-bold-brand text-black mb-4">FIND US</h2>
+                <p class="text-xl text-gray-700">Your spot for great cocktails and good times</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg border-4 border-cheeky-yellow">
+                    <i data-lucide="phone" class="w-12 h-12 mx-auto mb-4 text-cheeky-yellow"></i>
+                    <h3 class="text-xl font-bold mb-2 font-brand-subtitle">CALL US</h3>
+                    <p class="text-gray-700 font-bold text-lg">068 642 0757</p>
+                    <a 
+                        href="https://wa.me/27686420757" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="text-cheeky-orange hover:text-black font-semibold mt-2 inline-block transition"
+                    >
+                        WhatsApp Cheeky's
+                    </a>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg border-4 border-cheeky-yellow">
+                    <i data-lucide="map-pin" class="w-12 h-12 mx-auto mb-4 text-cheeky-yellow"></i>
+                    <h3 class="text-xl font-bold mb-2 font-brand-subtitle">OUR ADDRESS</h3>
+                    <p class="text-gray-700 font-bold">
+                        2 De Beer St, Braamfontein<br />Johannesburg, 2000
+                    </p>
+                    <a 
+                        href="https://www.google.com/maps/dir//Cheeky's+Street+Bar,+2+De+Beer+St,+Braamfontein,+Johannesburg,+2000/@-26.195393,28.0347881,17z/data=!4m8!4m7!1m0!1m5!1m1!1s0x1e950ff877a3d927:0x1b446a89c9267152!2m2!1d28.0369768!2d-26.195393" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="text-cheeky-orange hover:text-black font-semibold mt-2 inline-block transition"
+                    >
+                        Get Directions
+                    </a>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg border-4 border-cheeky-yellow">
+                    <i data-lucide="clock" class="w-12 h-12 mx-auto mb-4 text-cheeky-yellow"></i>
+                    <h3 class="text-xl font-bold mb-2 font-brand-subtitle">HOURS</h3>
+                    <p class="text-gray-700 font-bold">
+                        Open Daily<br />
+                        <span class="text-base text-gray-600">Generally Closes at 10 PM</span>
+                    </p>
+                    <p class="text-gray-600 mt-2 text-sm">
+                        *Check social media for special event hours
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-12 border-t-4 border-cheeky-yellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-4xl font-bold font-bold-brand text-cheeky-yellow mb-4">CHEEKY'S</h3>
+                    <p class="text-gray-400">Vibrant Street Bar in the heart of Braamfontein. Great Cocktails, Live Music, Fun Vibes.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 font-brand-subtitle">QUICK LINKS</h4>
+                    <div class="space-y-2">
+                        <a href="#menu" class="block hover:text-cheeky-yellow transition">Menu</a>
+                        <a href="#events" class="block hover:text-cheeky-yellow transition">Live Music</a>
+                        <a href="#contact" class="block hover:text-cheeky-yellow transition">Location & Hours</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 font-brand-subtitle">CONNECT WITH US</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-cheeky-yellow transition" aria-label="Instagram"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-cheeky-yellow transition" aria-label="Facebook"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="mailto:info@cheekysbraam.co.za" class="hover:text-cheeky-yellow transition" aria-label="Email"><i data-lucide="mail" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>© 2024 Cheeky's Street Bar. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const xIcon = document.getElementById('x-icon');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                xIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                xIcon.classList.add('hidden');
+            }
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            xIcon.classList.add('hidden');
+        }
+
+        mobileMenuButton.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
